@@ -42,3 +42,28 @@ npm run build
 ```sh
 npm run lint
 ```
+
+## SendCloud Email Test
+
+Create a local `.env.local` file in the project root. Keep the real API key in this file only.
+
+```env
+VITE_EMAIL_API_URL=http://localhost:3001/send-email
+SENDCLOUD_API_USER=your_test_api_user
+SENDCLOUD_API_KEY=your_test_api_key
+SENDCLOUD_FROM=your_test_sender_address
+```
+
+Start the email server in one terminal:
+
+```sh
+npm run server
+```
+
+Start the Vue application in another terminal:
+
+```sh
+npm run dev
+```
+
+The Vue form sends the message and attachment to the local server. The local server sends them to SendCloud, so the SendCloud API key is not exposed in the browser.

@@ -42,8 +42,8 @@ const errorMessage = ref('')
 const route = useRoute()
 const router = useRouter()
 
-const handleLogin = () => {
-  const success = login(email.value, password.value)
+const handleLogin = async () => {
+  const success = await login(email.value, password.value)
 
   if (!success) {
     errorMessage.value = 'Incorrect email or password.'

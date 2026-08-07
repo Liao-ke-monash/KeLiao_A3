@@ -17,34 +17,37 @@
       </div>
     </div>
 
-    <h2 class="h4">User Accounts</h2>
-
-    <div class="table-responsive">
-      <table class="table table-striped align-middle">
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Email</th>
-            <th>Role</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="user in users" :key="user.id">
-            <td>{{ user.fullName }}</td>
-            <td>{{ user.email }}</td>
-            <td>{{ user.role }}</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <InteractiveTable :rows="users" :columns="userColumns" title="User Accounts" />
+    <InteractiveTable :rows="requestRows" :columns="requestColumns" title="Support Requests" />
   </div>
 </template>
 
 <script setup>
 import { ref } from 'vue'
-
+import InteractiveTable from '../components/InteractiveTable.vue'
 
 const savedUsers = JSON.parse(localStorage.getItem('users')) || []
 const users = ref(savedUsers.filter((user) => user.role === 'user'))
 const requests = ref(JSON.parse(localStorage.getItem('supportRequests')) || [])
+
+const userColumns = [
+  { field: 'fullName', label: 'Name' },
+  { field: 'email', label: 'Email' },
+  { field: 'role', label: 'Role' },
+]
+
+const requestRows = requests.value.map((request) => ({
+  id: request.referenceNumber,
+  referenceNumber: request.referenceNumber,
+  email: request.email,
+  requestType: request.requestType,
+  submittedAt: new Date(request.submittedAt).toLocaleDateString(),
+}))
+
+const requestColumns = [
+  { field: 'referenceNumber', label: 'Reference' },
+  { field: 'email', label: 'Email' },
+  { field: 'requestType', label: 'Request type' },
+  { field: 'submittedAt', label: 'Submitted' },
+]
 </script>

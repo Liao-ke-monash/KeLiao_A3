@@ -11,6 +11,7 @@ import UserView from '../views/UserView.vue'
 import AdminView from '../views/AdminView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
 import ReviewsView from '../views/ReviewsView.vue'
+import EmailView from '../views/EmailView.vue'
 import { currentUser, isAuthenticated } from '../auth'
 
 const routes = [
@@ -44,6 +45,15 @@ const routes = [
     path: '/admin',
     name: 'admin',
     component: AdminView,
+    meta: {
+      requiresAuth: true,
+      requiredRole: 'admin',
+    },
+  },
+  {
+    path: '/email',
+    name: 'email',
+    component: EmailView,
     meta: {
       requiresAuth: true,
       requiredRole: 'admin',

@@ -34,6 +34,9 @@
         <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
           <RouterLink class="nav-link" active-class="active" to="/admin">Admin</RouterLink>
         </li>
+        <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
+          <RouterLink class="nav-link" active-class="active" to="/email">Email</RouterLink>
+        </li>
         <li class="nav-item" v-if="!isAuthenticated">
           <RouterLink class="nav-link" active-class="active" to="/register">Register</RouterLink>
         </li>
@@ -56,8 +59,8 @@ import { currentUser, isAuthenticated, logout } from '../auth'
 
 const router = useRouter()
 
-const handleLogout = () => {
-  logout()
+const handleLogout = async () => {
+  await logout()
   router.push('/login')
 }
 </script>
