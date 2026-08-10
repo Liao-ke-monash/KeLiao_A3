@@ -86,8 +86,9 @@ const sendEmail = async () => {
     return
   }
 
-  const emailApiUrl =
-    import.meta.env.VITE_EMAIL_API_URL || 'http://localhost:3001/send-email'
+  // Use the local Express server during development.
+  // Use the same-site Pages Function after Cloudflare deployment.
+  const emailApiUrl = import.meta.env.VITE_EMAIL_API_URL || '/send-email'
 
  
   const formData = new FormData()

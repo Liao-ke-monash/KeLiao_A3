@@ -7,7 +7,7 @@ import {
 } from 'firebase/auth'
 import { firebaseAuth } from './firebase'
 
-// The administrator account is kept separate from normal users.
+
 // 管理员账号与普通用户分开保存。
 const adminAccount = {
   id: 1,
@@ -22,7 +22,7 @@ const savedUser = JSON.parse(localStorage.getItem('currentUser'))
 export const currentUser = ref(savedUser)
 export const isAuthenticated = ref(savedUser !== null)
 
-// Remove HTML tags before saving user-entered text.
+
 // 保存用户输入前移除 HTML 标签。
 export const cleanText = (text) => {
   return text.replace(/<[^>]*>/g, '').trim()
@@ -103,8 +103,8 @@ export const login = async (email, password) => {
         localStorage.setItem('users', JSON.stringify(users))
       }
     } catch {
-      // Keep old A2 local accounts working during the migration.
-      // 迁移期间让旧的 A2 本地账号继续使用。
+    
+    
       const users = JSON.parse(localStorage.getItem('users')) || []
       user = users.find(
         (savedAccount) => savedAccount.email === cleanEmail && savedAccount.password === password,

@@ -67,3 +67,22 @@ npm run dev
 ```
 
 The Vue form sends the message and attachment to the local server. The local server sends them to SendCloud, so the SendCloud API key is not exposed in the browser.
+
+## D4 and E1 Cloudflare Pages Setup
+
+The project also includes `functions/send-email.js`. This is a Cloudflare Pages Function, so the email request can run on the cloud without keeping `server.js` running. Cloudflare Pages automatically maps this file to the `/send-email` route.
+
+To deploy the application:
+
+1. Create a Cloudflare Pages project and connect the A3 GitHub repository.
+2. Use `npm run build` as the build command.
+3. Use `dist` as the build output directory.
+4. In the Pages project, add these encrypted variables under Settings, Variables and Secrets.
+
+```text
+SENDCLOUD_API_USER
+SENDCLOUD_API_KEY
+SENDCLOUD_FROM
+```
+
+Use the existing SendCloud test account values. Do not put the real API key in GitHub or in frontend code. When `VITE_EMAIL_API_URL` is not set in the cloud project, the deployed Vue page sends requests to `/send-email` automatically.

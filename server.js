@@ -3,16 +3,14 @@ import dotenv from 'dotenv'
 import express from 'express'
 import multer from 'multer'
 
-// Read private SendCloud settings from .env.local.
-// 从 .env.local 读取私密的 SendCloud 配置。
+
 dotenv.config({ path: '.env.local' })
 
 const app = express()
 const port = process.env.PORT || 3001
 const sendCloudUrl = 'https://api.sendcloud.net/apiv2/mail/send'
 
-// Keep uploaded files in memory because they are sent immediately to SendCloud.
-// 文件只暂存在内存中，因为它们会马上发送到 SendCloud。
+
 const upload = multer({
   storage: multer.memoryStorage(),
   limits: {
