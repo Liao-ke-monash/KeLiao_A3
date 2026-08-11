@@ -12,6 +12,8 @@ import AdminView from '../views/AdminView.vue'
 import AccessDeniedView from '../views/AccessDeniedView.vue'
 import ReviewsView from '../views/ReviewsView.vue'
 import EmailView from '../views/EmailView.vue'
+import MapView from '../views/MapView.vue'
+import ExportView from '../views/ExportView.vue'
 import { currentUser, isAuthenticated } from '../auth'
 
 const routes = [
@@ -19,6 +21,7 @@ const routes = [
   { path: '/services', name: 'services', component: ServicesView },
   { path: '/resources', name: 'resources', component: ResourcesView },
   { path: '/events', name: 'events', component: EventsView },
+  { path: '/map', name: 'map', component: MapView },
   { path: '/about', name: 'about', component: AboutView },
   {
     path: '/support',
@@ -54,6 +57,15 @@ const routes = [
     path: '/email',
     name: 'email',
     component: EmailView,
+    meta: {
+      requiresAuth: true,
+      requiredRole: 'admin',
+    },
+  },
+  {
+    path: '/export',
+    name: 'export',
+    component: ExportView,
     meta: {
       requiresAuth: true,
       requiredRole: 'admin',

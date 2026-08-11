@@ -1,4 +1,3 @@
-// Firebase 外部用户身份验证配置。
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 

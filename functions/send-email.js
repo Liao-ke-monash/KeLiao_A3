@@ -1,6 +1,3 @@
-// Cloudflare Pages Function for sending one email with one attachment.
-// The SendCloud key stays on the server and is never sent to the browser.
-
 const sendCloudUrl = 'https://api.sendcloud.net/apiv2/mail/send'
 
 const jsonResponse = (data, status = 200) => {
@@ -12,10 +9,8 @@ const jsonResponse = (data, status = 200) => {
   })
 }
 
-// POST /send-email is the route used by EmailView.vue.
 export const onRequestPost = async (context) => {
   try {
-    // Read the form and file sent by the Vue page.
     const formData = await context.request.formData()
     const recipient = formData.get('to')
     const subject = formData.get('subject')
@@ -48,7 +43,6 @@ export const onRequestPost = async (context) => {
       )
     }
 
-    // These values are added in Cloudflare Pages as encrypted secrets.
     const apiUser = context.env.SENDCLOUD_API_USER
     const apiKey = context.env.SENDCLOUD_API_KEY
     const fromAddress = context.env.SENDCLOUD_FROM
@@ -63,7 +57,6 @@ export const onRequestPost = async (context) => {
       )
     }
 
-    // SendCloud receives a new server-side form with the private API key.
     const sendCloudForm = new FormData()
     sendCloudForm.append('apiUser', apiUser)
     sendCloudForm.append('apiKey', apiKey)

@@ -5,7 +5,6 @@
       Search for clear information about common health topics.
     </p>
 
-    <!-- 输入或选择分类时更新 -->
     <div class="row g-3 mb-3">
       <div class="col-12 col-md-7">
         <label for="resource-search" class="form-label">Search resources</label>

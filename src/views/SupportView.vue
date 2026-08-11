@@ -11,7 +11,6 @@
           {{ successMessage }}
         </div>
 
-        <!-- 在每个输入框下方显示验证信息 -->
         <form novalidate @submit.prevent="submitForm">
           <div class="row g-3">
             <div class="col-12 col-md-6">
@@ -214,7 +213,6 @@ const errors = ref({
 })
 
 
-// 日期必须从明天开始。
 const tomorrowDate = new Date()
 tomorrowDate.setDate(tomorrowDate.getDate() + 1)
 const year = tomorrowDate.getFullYear()

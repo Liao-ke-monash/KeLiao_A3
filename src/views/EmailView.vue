@@ -86,8 +86,6 @@ const sendEmail = async () => {
     return
   }
 
-  // Use the local Express server during development.
-  // Use the same-site Pages Function after Cloudflare deployment.
   const emailApiUrl = import.meta.env.VITE_EMAIL_API_URL || '/send-email'
 
  

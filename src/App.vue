@@ -4,12 +4,13 @@ import BHeader from './components/BHeader.vue'
 
 <template>
   <div class="main-container">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
     <header>
       <BHeader />
     </header>
 
 
-    <main class="main-box">
+    <main id="main-content" class="main-box" tabindex="-1">
       <RouterView />
     </main>
   </div>

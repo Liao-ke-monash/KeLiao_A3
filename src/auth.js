@@ -8,7 +8,6 @@ import {
 import { firebaseAuth } from './firebase'
 
 
-// 管理员账号与普通用户分开保存。
 const adminAccount = {
   id: 1,
   fullName: 'Site Administrator',
@@ -23,7 +22,6 @@ export const currentUser = ref(savedUser)
 export const isAuthenticated = ref(savedUser !== null)
 
 
-// 保存用户输入前移除 HTML 标签。
 export const cleanText = (text) => {
   return text.replace(/<[^>]*>/g, '').trim()
 }
