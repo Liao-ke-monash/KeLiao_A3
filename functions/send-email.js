@@ -21,19 +21,18 @@ export const onRequestPost = async (context) => {
       typeof recipient !== 'string' ||
       typeof subject !== 'string' ||
       typeof message !== 'string' ||
-      !attachment ||
-      typeof attachment === 'string'
+      (attachment && typeof attachment === 'string')
     ) {
       return jsonResponse(
         {
           success: false,
-          message: 'Recipient, subject, message and attachment are required.',
+          message: 'Recipient, subject and message are required.',
         },
         400,
       )
     }
 
-    if (attachment.size > 5 * 1024 * 1024) {
+    if (attachment && attachment.size > 5 * 1024 * 1024) {
       return jsonResponse(
         {
           success: false,
@@ -64,7 +63,9 @@ export const onRequestPost = async (context) => {
     sendCloudForm.append('to', recipient)
     sendCloudForm.append('subject', subject)
     sendCloudForm.append('plain', message)
-    sendCloudForm.append('attachments', attachment, attachment.name || 'attachment')
+    if (attachment) {
+      sendCloudForm.append('attachments', attachment, attachment.name || 'attachment')
+    }
 
     const sendCloudResponse = await fetch(sendCloudUrl, {
       method: 'POST',

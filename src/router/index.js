@@ -14,6 +14,8 @@ import ReviewsView from '../views/ReviewsView.vue'
 import EmailView from '../views/EmailView.vue'
 import MapView from '../views/MapView.vue'
 import ExportView from '../views/ExportView.vue'
+import BulkEmailView from '../views/BulkEmailView.vue'
+import HealthAssistantView from '../views/HealthAssistantView.vue'
 import { currentUser, isAuthenticated } from '../auth'
 
 const routes = [
@@ -22,6 +24,7 @@ const routes = [
   { path: '/resources', name: 'resources', component: ResourcesView },
   { path: '/events', name: 'events', component: EventsView },
   { path: '/map', name: 'map', component: MapView },
+  { path: '/health-assistant', name: 'health-assistant', component: HealthAssistantView },
   { path: '/about', name: 'about', component: AboutView },
   {
     path: '/support',
@@ -66,6 +69,15 @@ const routes = [
     path: '/export',
     name: 'export',
     component: ExportView,
+    meta: {
+      requiresAuth: true,
+      requiredRole: 'admin',
+    },
+  },
+  {
+    path: '/bulk-email',
+    name: 'bulk-email',
+    component: BulkEmailView,
     meta: {
       requiresAuth: true,
       requiredRole: 'admin',
