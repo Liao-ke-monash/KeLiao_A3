@@ -1,88 +1,72 @@
-# A2-KeLiao
+# Healthy Ageing Support
 
-This template should help get you started developing with Vue 3 in Vite.
+A Vue 3 web application that provides health information and community support for older adults and carers.
 
-## Recommended IDE Setup
+Live website: https://keliao-a3.pages.dev
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Recommended Browser Setup
-
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+## Run Locally
 
 ```sh
 npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
 npm run dev
 ```
 
-### Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
-
-## SendCloud Email Test
-
-Create a local `.env.local` file in the project root. Keep the real API key in this file only.
-
-```env
-VITE_EMAIL_API_URL=http://localhost:3001/send-email
-SENDCLOUD_API_USER=your_test_api_user
-SENDCLOUD_API_KEY=your_test_api_key
-SENDCLOUD_FROM=your_test_sender_address
-```
-
-Start the email server in one terminal:
+To test email and DeepSeek locally, also run:
 
 ```sh
 npm run server
 ```
 
-Start the Vue application in another terminal:
+## Admin Login
 
-```sh
-npm run dev
+- Email: `admin@healthyageing.org`
+- Password: `Admin123`
+
+Regular users can create an account from the Register page.
+
+## D Features
+
+- Firebase registration and login
+- SendCloud email with an attachment
+- Two interactive tables with sorting, column search and 10 rows per page
+- Cloudflare Pages deployment
+
+## E Features
+
+- Cloudflare Functions for email and DeepSeek requests
+- Map search, current location and route planning
+- Keyboard focus, form labels, live messages and reduced motion
+- CSV export and print or save as PDF
+
+## F Features
+
+- Appointment booking with conflict checking
+- Bulk email to selected users
+- DeepSeek health information assistant
+- Admin dashboard with an interactive chart
+
+## APIs and Services
+
+- [Firebase Authentication](https://firebase.google.com/docs/auth) - registers users and checks email and password login.
+- [SendCloud Mail API V2](https://www.sendcloud.net/doc/en/email_v2/send_email/) - sends single emails, bulk emails and attachments.
+- [DeepSeek API](https://api-docs.deepseek.com/) - provides answers for the health information assistant.(If this service isn't available, my api account might be overdue.)
+- [Nominatim Search API](https://nominatim.org/release-docs/latest/api/Search/) - changes a place name or address into map coordinates.
+- [OSRM Route API](https://project-osrm.org/docs/v5.24.0/api/) - creates driving routes and returns distance and travel time.
+- [Browser Geolocation API](https://developer.mozilla.org/en-US/docs/Web/API/Geolocation_API) - gets the user's current location after permission is given.
+- [Leaflet](https://leafletjs.com/) and [OpenStreetMap](https://www.openstreetmap.org/) - display the interactive map and map tiles.
+- [Cloudflare Pages Functions](https://developers.cloudflare.com/pages/functions/) - runs email and DeepSeek requests on the server and keeps API keys out of the frontend.
+
+## Local Environment
+
+Create `.env.local` and add:
+
+```env
+VITE_EMAIL_API_URL=http://localhost:3001/send-email
+VITE_HEALTH_API_URL=http://localhost:3001/deepseek-health
+SENDCLOUD_API_USER=your_api_user
+SENDCLOUD_API_KEY=your_api_key
+SENDCLOUD_FROM=your_sender_address
+DEEPSEEK_API_KEY=your_api_key
 ```
 
-The Vue form sends the message and attachment to the local server. The local server sends them to SendCloud, so the SendCloud API key is not exposed in the browser.
-
-## D4 and E1 Cloudflare Pages Setup
-
-The project also includes `functions/send-email.js`. This is a Cloudflare Pages Function, so the email request can run on the cloud without keeping `server.js` running. Cloudflare Pages automatically maps this file to the `/send-email` route.
-
-To deploy the application:
-
-1. Create a Cloudflare Pages project and connect the A3 GitHub repository.
-2. Use `npm run build` as the build command.
-3. Use `dist` as the build output directory.
-4. In the Pages project, add these encrypted variables under Settings, Variables and Secrets.
-
-```text
-SENDCLOUD_API_USER
-SENDCLOUD_API_KEY
-SENDCLOUD_FROM
-```
-
-Use the existing SendCloud test account values. Do not put the real API key in GitHub or in frontend code. When `VITE_EMAIL_API_URL` is not set in the cloud project, the deployed Vue page sends requests to `/send-email` automatically.
+Do not upload `.env.local` or real API keys to GitHub.
