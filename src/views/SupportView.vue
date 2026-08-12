@@ -11,7 +11,6 @@
           {{ successMessage }}
         </div>
 
-        <!-- 在每个输入框下方显示验证信息 -->
         <form novalidate @submit.prevent="submitForm">
           <div class="row g-3">
             <div class="col-12 col-md-6">
@@ -122,6 +121,28 @@
               </div>
             </div>
 
+            <div v-if="formData.requestType === 'Appointment request'" class="col-12 col-md-6">
+              <label for="preferred-time" class="form-label">Preferred appointment time</label>
+              <select
+                id="preferred-time"
+                v-model="formData.preferredTime"
+                class="form-select"
+                :class="{ 'is-invalid': errors.preferredTime }"
+                required
+                @blur="() => validateTime(true)"
+                @change="() => validateTime(false)"
+              >
+                <option value="" disabled>Select an available time</option>
+                <option v-for="time in timeSlots" :key="time" :value="time" :disabled="unavailableSlots.includes(time)">
+                  {{ time }}{{ unavailableSlots.includes(time) ? ' , unavailable' : '' }}
+                </option>
+              </select>
+              <div v-if="errors.preferredTime" class="text-danger">
+                {{ errors.preferredTime }}
+              </div>
+              <small v-else class="text-muted">Unavailable times are already booked.</small>
+            </div>
+
             <div class="col-12">
               <label for="details" class="form-label">How can we help?</label>
               <textarea
@@ -186,7 +207,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { computed, ref } from 'vue'
 import { cleanText, currentUser } from '../auth'
 
 const formData = ref({
@@ -196,6 +217,7 @@ const formData = ref({
   requestFor: '',
   requestType: '',
   preferredDate: '',
+  preferredTime: '',
   details: '',
   consent: false,
 })
@@ -209,18 +231,29 @@ const errors = ref({
   requestFor: null,
   requestType: null,
   preferredDate: null,
+  preferredTime: null,
   details: null,
   consent: null,
 })
 
 
-// 日期必须从明天开始。
 const tomorrowDate = new Date()
 tomorrowDate.setDate(tomorrowDate.getDate() + 1)
 const year = tomorrowDate.getFullYear()
 const month = String(tomorrowDate.getMonth() + 1).padStart(2, '0')
 const day = String(tomorrowDate.getDate()).padStart(2, '0')
 const tomorrow = `${year}-${month}-${day}`
+
+const timeSlots = ['9:00 am', '10:00 am', '11:00 am', '1:00 pm', '2:00 pm', '3:00 pm']
+const savedRequests = ref(JSON.parse(localStorage.getItem('supportRequests')) || [])
+
+const unavailableSlots = computed(() => {
+  return savedRequests.value
+    .filter((request) => {
+      return request.requestType === 'Appointment request' && request.preferredDate === formData.value.preferredDate
+    })
+    .map((request) => request.preferredTime)
+})
 
 
 
@@ -268,7 +301,9 @@ const validateRequestType = (blur) => {
 
   if (formData.value.requestType !== 'Appointment request') {
     formData.value.preferredDate = ''
+    formData.value.preferredTime = ''
     errors.value.preferredDate = null
+    errors.value.preferredTime = null
   }
 }
 
@@ -281,6 +316,18 @@ const validateDate = (blur) => {
     if (blur) errors.value.preferredDate = 'The appointment date must be in the future.'
   } else {
     errors.value.preferredDate = null
+  }
+}
+
+const validateTime = (blur) => {
+  if (formData.value.requestType !== 'Appointment request') {
+    errors.value.preferredTime = null
+  } else if (!formData.value.preferredTime) {
+    if (blur) errors.value.preferredTime = 'Please select an appointment time.'
+  } else if (unavailableSlots.value.includes(formData.value.preferredTime)) {
+    errors.value.preferredTime = 'This time is already booked. Please choose another time.'
+  } else {
+    errors.value.preferredTime = null
   }
 }
 
@@ -309,6 +356,7 @@ const submitForm = () => {
   validateRequestFor(true)
   validateRequestType(true)
   validateDate(true)
+  validateTime(true)
   validateDetails(true)
   validateConsent(true)
 
@@ -319,13 +367,12 @@ const submitForm = () => {
     !errors.value.requestFor &&
     !errors.value.requestType &&
     !errors.value.preferredDate &&
+    !errors.value.preferredTime &&
     !errors.value.details &&
     !errors.value.consent
   ) {
     const referenceNumber = `REQ-${Date.now().toString().slice(-6)}`
-    const savedRequests = JSON.parse(localStorage.getItem('supportRequests')) || []
-
-    savedRequests.push({
+    savedRequests.value.push({
       ...formData.value,
       fullName: cleanText(formData.value.fullName),
       details: cleanText(formData.value.details),
@@ -333,7 +380,7 @@ const submitForm = () => {
       submittedAt: new Date().toISOString(),
     })
 
-    localStorage.setItem('supportRequests', JSON.stringify(savedRequests))
+    localStorage.setItem('supportRequests', JSON.stringify(savedRequests.value))
     clearForm()
     successMessage.value = `Your request was submitted. Reference: ${referenceNumber}`
   }
@@ -347,6 +394,7 @@ const clearForm = () => {
     requestFor: '',
     requestType: '',
     preferredDate: '',
+    preferredTime: '',
     details: '',
     consent: false,
   }
@@ -358,6 +406,7 @@ const clearForm = () => {
     requestFor: null,
     requestType: null,
     preferredDate: null,
+    preferredTime: null,
     details: null,
     consent: null,
   }

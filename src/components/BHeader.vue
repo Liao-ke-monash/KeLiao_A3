@@ -23,6 +23,14 @@
           <RouterLink class="nav-link" active-class="active" to="/events">Events</RouterLink>
         </li>
         <li class="nav-item">
+          <RouterLink class="nav-link" active-class="active" to="/map">Find Services</RouterLink>
+        </li>
+        <li class="nav-item">
+          <RouterLink class="nav-link" active-class="active" to="/health-assistant">
+            Health Assistant
+          </RouterLink>
+        </li>
+        <li class="nav-item">
           <RouterLink class="nav-link" active-class="active" to="/about">About</RouterLink>
         </li>
         <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'user'">
@@ -33,6 +41,15 @@
         </li>
         <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
           <RouterLink class="nav-link" active-class="active" to="/admin">Admin</RouterLink>
+        </li>
+        <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
+          <RouterLink class="nav-link" active-class="active" to="/email">Email</RouterLink>
+        </li>
+        <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
+          <RouterLink class="nav-link" active-class="active" to="/bulk-email">Bulk Email</RouterLink>
+        </li>
+        <li class="nav-item" v-if="isAuthenticated && currentUser.role === 'admin'">
+          <RouterLink class="nav-link" active-class="active" to="/export">Export</RouterLink>
         </li>
         <li class="nav-item" v-if="!isAuthenticated">
           <RouterLink class="nav-link" active-class="active" to="/register">Register</RouterLink>
@@ -56,8 +73,8 @@ import { currentUser, isAuthenticated, logout } from '../auth'
 
 const router = useRouter()
 
-const handleLogout = () => {
-  logout()
+const handleLogout = async () => {
+  await logout()
   router.push('/login')
 }
 </script>

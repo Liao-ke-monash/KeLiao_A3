@@ -139,7 +139,7 @@ const validateConfirmPassword = (blur) => {
   }
 }
 
-const submitForm = () => {
+const submitForm = async () => {
   accountError.value = ''
 
   validateName(true)
@@ -153,7 +153,7 @@ const submitForm = () => {
     !errors.value.password &&
     !errors.value.confirmPassword
   ) {
-    const result = register(
+    const result = await register(
       cleanText(formData.value.fullName),
       formData.value.email,
       formData.value.password,
